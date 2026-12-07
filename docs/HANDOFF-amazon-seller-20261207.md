@@ -47,7 +47,7 @@ aucun mail n'a été envoyé à un tiers et rien n'a été supprimé.
   stock FBA et l'éventuelle élimination déjà faite sont inconnus.
 - Le job qui a écrit les prix ×100 n'a toujours pas été identifié (cf.
   `docs/HANDOFF-job-prix-pl-20261105.md`). Le garde-fou ne protège que le code qui l'appelle.
-- Copie Drive : voir la section SUITE.
+- Copie Drive faite dans ECHANGE-ORCHESTRATEURS : HANDOFF, PRIX-PL-FINAL (.csv et .md), WEEE-DE-ETAT, DESACTIVATIONS-PAR-PAYS.csv.
 
 ## SUITE (pour Julien, par ordre d'urgence)
 
