@@ -96,3 +96,20 @@ Pistes restantes pour trouver le job, par ordre de probabilité :
    identifiant d'application.
 4. Une fois l'auteur trouvé : brancher `verifier_prix_pl()` juste avant l'appel
    d'écriture, et republier les prix avec `prix_pl()`.
+
+---
+
+## Re-vérification du 12/12/2026 (reprise de la PR #2)
+
+- Base : `master` à `ccf9a58` (PR #1 fusionnée) ; `git merge-base HEAD origin/master`
+  = `ccf9a58` → la branche est à jour, `mergeable = MERGEABLE`, sans conflit,
+  aucun rebasage nécessaire.
+- `python3 -m pytest -q tests/util` → **22 passed** (0,91 s) ; en `-v`, 22/22 PASSED.
+- Suite complète dans l'espace de travail (conteneur sans `confuse`/`boto3`/`setuptools`) :
+  31 erreurs de collection **identiques à `master`** (dépendances absentes du conteneur),
+  1 échec identique à `master` (`test_setup_requires_python_310_or_newer`, `setuptools`
+  absent), 29 passed côté branche contre 13 côté `master` (+16 = les tests du garde-fou).
+  Les 136 échecs AWS/LWA documentés ci-dessus restent d'origine environnementale
+  (identifiants absents) : aucun nouvel échec introduit par la PR.
+- `python3 -m py_compile sp_api/util/price_guard.py tests/util/test_price_guard.py
+  docs/amazon-20261207/prix_pl_final.py` → OK.
