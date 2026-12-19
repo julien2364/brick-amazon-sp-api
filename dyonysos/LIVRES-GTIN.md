@@ -33,3 +33,20 @@ Variables (noms seulement) : `SPAPI_LWA_CLIENT_ID`, `SPAPI_LWA_CLIENT_SECRET`,
 `SPAPI_REFRESH_TOKEN`, `SPAPI_SELLER_ID`, `ODOO_URL`, `ODOO_DB`, `ODOO_API_KEY`.
 
 Tests : `python3 -m pytest tests/test_livres_gtin.py`.
+
+## ISBN AFNIL (`dyonysos/isbn_afnil.py`)
+Dès que l'AFNIL a attribué le préfixe éditeur (ou une liste d'ISBN) :
+```
+python3 dyonysos/isbn_afnil.py --prefixe 979-10-XXXXX --debut 0 --titres titres.tsv \
+  --registre registre-isbn.tsv --sortie titres-isbn.tsv --odoo --env <odoo.env>      # aperçu
+... même commande + --appliquer                                                     # écrit registre + Odoo
+```
+- Calcule chaque ISBN-13 (numéro de titre complété à gauche, clé modulo 10, poids 1/3) ; `--liste`
+  accepte à la place la liste envoyée par l'AFNIL (toute ligne invalide arrête tout).
+- Registre TSV des ISBN attribués : un ISBN n'est jamais réattribué, même à un titre abandonné.
+- Odoo : écrit `barcode` de `product.template` seulement s'il est vide ; code-barres différent ou
+  SKU absent = conflit, rien écrit, code 2.
+- Le passage Amazon (`livres_gtin.py`) lit ce champ : le livre passe ensuite sur son ISBN, sans
+  exemption GTIN.
+
+Tests : `python3 -m pytest tests/test_isbn_afnil.py`.
