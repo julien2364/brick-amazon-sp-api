@@ -50,3 +50,16 @@ python3 dyonysos/isbn_afnil.py --prefixe 979-10-XXXXX --debut 0 --titres titres.
   exemption GTIN.
 
 Tests : `python3 -m pytest tests/test_isbn_afnil.py`.
+
+## Couvertures : nom d'auteur (`dyonysos/couverture_auteur.py`)
+
+Décision de Julien du 19/12/2026 : l'auteur imprimé de tous les livres est le nom de plume
+« Raul Jensen ». Le gabarit d'origine des couvertures n'étant pas versionné, ce script ne repeint
+que la zone du nom sur l'image Odoo (`image_1920`) : effacement par interpolation avec le fond,
+puis nouveau nom à la même ligne de base, au même corps et dans la même couleur.
+
+    python3 dyonysos/couverture_auteur.py ancienne.jpg neuve.jpg X0 Y0 X1 Y1 --nom "Raul Jensen"
+
+Appliqué le 20/12/2026 à 7 titres (14 fiches Odoo, sites 6 et 106) : ACTIFSIA, AIPM-EXAM,
+AIPM-PRAT, AIPM-REF, ELAN, ENTSOLO, GUIDEIA. Anciennes images gardées hors dépôt
+(`livres-gtin/couvertures/anciennes/`). Test : `tests/test_couverture_auteur.py`.
