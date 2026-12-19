@@ -1,0 +1,36 @@
+sku;asin;produit;groupe;prix_aberrant_pln;taux_bce_eur_pln;date_taux;v3_cout_eur;v3_prix_pln;prix_fr_public_eur;source_prix_fr;date_prix_fr;prix_pl_public_pln;ecart_vs_v3;alerte_ecart_15;prix_a_charger_pln;statut
+XO-Y6MF-6FHY;B09MD6H8FH;Sonny Angel Hippers;A_x100;14786;4.4490;2026-12-04;10;120.12;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+8H-DJDL-W1PQ;B0BRYLGVDC;Sonny Angel Hippers Dreaming;A_x100;14786;4.4490;2026-12-04;10;120.12;34.88;Offre Dyonysos France sur Amazon.fr (export Drive PRIX-PL-proposition-B-DyonysosFrance-20261106.csv);2026-11-06;155.18;+29%;OUI;155.18;PRÊT (à valider : écart > 15 % vs V3)
+RU-010K-JSPK;B07WLW7X95;Jada Batmobile 1:24;A_x100;20239;4.4490;2026-12-04;15;180.18;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+FE-THQ0-54WP;B01CD5VC92;Raspberry Pi 3 Model B;A_x100;30929;4.4490;2026-12-04;44;528.54;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+3R-8ZMW-KD16;B073ZG6YJ4;Remington tondeuse nez NE3850;A_x100;12824;4.4490;2026-12-04;8.99;107.98;8.35;Prix public Amazon.fr relevé août-oct (HANDOFF 05/11 v3 nuit);2026-08/10;66.74;-38%;OUI;66.74;"PRÊT (à valider : écart > 15 % vs V3) ; relevé FR ancien à reconfirmer"
+I4-V1WI-4SQN;B0CFVYBW3L;LEGO Technic 42166;A_x100;14107;4.4490;2026-12-04;17.42;209.24;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+L0-2OPQ-PD45;B0CFVZY45W;LEGO Minecraft 21256;A_x100;14107;4.4490;2026-12-04;37.42;449.48;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+V9-SHUK-F88I;B0CFVYDZS6;LEGO Creator 31145;A_x100;14107;4.4490;2026-12-04;7;84.09;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+41-XIA6-H8I2;B0CFVYPKGB;LEGO Creator 31146;A_x100;14107;4.4490;2026-12-04;12.45;149.58;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+1S-94J9-BVM3;B0CFW17QG2;LEGO City 60430;A_x100;14107;4.4490;2026-12-04;13.04;156.65;24.90;Prix public Amazon.fr relevé août-oct (HANDOFF 05/11 v3 nuit);2026-08/10;110.78;-29%;OUI;110.78;"PRÊT (à valider : écart > 15 % vs V3) ; relevé FR ancien à reconfirmer"
+XR-C5H0-QK66;B0DHSCQVLP;LEGO Harry Potter 76441;A_x100;14107;4.4490;2026-12-04;16.37;196.65;30.94;Prix public Amazon.fr relevé août-oct (HANDOFF 05/11 v3 nuit);2026-08/10;137.65;-30%;OUI;137.65;"PRÊT (à valider : écart > 15 % vs V3) ; relevé FR ancien à reconfirmer"
+Y7-0QCB-QAEX;B0BBRYHTPS;LEGO Creator 31134;A_x100;14107;4.4490;2026-12-04;7;84.09;9.49;Prix public Amazon.fr relevé août-oct (HANDOFF 05/11 v3 nuit);2026-08/10;66.74;-21%;OUI;66.74;"PRÊT (à valider : écart > 15 % vs V3) ; relevé FR ancien à reconfirmer"
+DU-UWP1-7G3X;B00MGOR2B8;Eastpak The One;A_x100;13615;4.4490;2026-12-04;13;156.16;23.80;Prix public Amazon.fr relevé août-oct (HANDOFF 05/11 v3 nuit);2026-08/10;105.89;-32%;OUI;105.89;"PRÊT (à valider : écart > 15 % vs V3) ; relevé FR ancien à reconfirmer"
+DV-7VBR-ZLMI;B0D2LK3KNX;Puma casquette blanche S;A_x100;12615;4.4490;2026-12-04;9.4;112.92;24.99;Offre Dyonysos France sur Amazon.fr (export Drive PRIX-PL-proposition-B-DyonysosFrance-20261106.csv);2026-11-06;111.18;-2%;non;111.18;PRÊT
+B4-ENDI-H25V;B0BWK5V9TV;Puma bonnet Tech;A_x100;12615;4.4490;2026-12-04;9.4;112.92;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+R3-HL6O-Y7D2;B0D2LGZJM1;Puma casquette noire;A_x100;12615;4.4490;2026-12-04;10;120.12;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+65-DW3V-6S1T;B016D48U8U;Puma casquette blanche;A_x100;12615;4.4490;2026-12-04;9.4;112.92;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+NS-1UIX-Z8KK;B0BWK5V9TV;Puma bonnet Tech;A_x100;12615;4.4490;2026-12-04;9.4;112.92;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+JT-8CJ6-POVN;B0D2LGZJM1;Puma casquette noire;A_x100;12615;4.4490;2026-12-04;9.4;112.92;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+LG-XWWU-UB31;B0D2LGZJM1;Puma casquette noire;A_x100;12615;4.4490;2026-12-04;9.4;112.92;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+OB-S9Z5-JKPA;B016D48U8U;Puma casquette blanche;A_x100;12615;4.4490;2026-12-04;10;120.12;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+PR-ZVZ2-Z2Z3;B016D48U8U;Puma casquette blanche;A_x100;12615;4.4490;2026-12-04;9.4;112.92;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+4X-V8WL-514L;B0D5BLQLVN;Legami trousse Kitty;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+HE-5GU0-ATRG;B0D5BJVMJ6;Legami trousse dino;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+KG-LH21-6SOI;B0DDQJN7S7;Legami trousse pingouin;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+FH-74R4-GPPL;B0DDQJ718J;Legami trousse lapin;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+ES-B9N9-K9N5;B0D5BKCVVD;Legami trousse licorne;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+LO-8YRA-QPA1;B0D5BNN2L4;Legami trousse girafe;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+CH-X267-KLT8;B0DDQJN7S7;Legami trousse pingouin;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+BB-D3E3-BTUF;B0D5BKCVVD;Legami trousse licorne;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+7C-VVCW-0KDN;B0DDQJ718J;Legami trousse lapin;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+4I-PDR4-EHZC;B0DDQJN7S7;Legami trousse pingouin;A_x100;12615;4.4490;2026-12-04;11;132.14;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+NH-WLKR-QD7O;B0D7PTQ4Y5;MEGA Pokemon Pikachu Ditto;B_prix_fixe;150;4.4490;2026-12-04;8.3;99.70;16.49;Offre Dyonysos France sur Amazon.fr (export Drive PRIX-PL-proposition-B-DyonysosFrance-20261106.csv);2026-11-06;73.36;-26%;OUI;73.36;PRÊT (à valider : écart > 15 % vs V3)
+WY-QLFE-79DM;B0CB6LTP8V;MEGA Pokemon Pikachu Zubat;B_prix_fixe;150;4.4490;2026-12-04;8.3;99.70;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
+5O-8IEE-4OBK;B0CB6LNC61;MEGA Pokemon Pixel Bulbasaur;B_prix_fixe;150;4.4490;2026-12-04;13.09;157.23;;;;;;;;BLOQUÉ : prix FR public à relever sur amazon.fr (non lisible depuis la session)
