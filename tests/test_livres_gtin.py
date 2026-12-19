@@ -73,14 +73,17 @@ def test_manquants():
 
 
 class FausseApi:
-    def __init__(self, existants=(), issues=None):
+    def __init__(self, existants=(), issues=None, statut_http=200, inconnu=False):
         self.existants, self.issues, self.envois = set(existants), issues or [], []
+        self.statut_http, self.inconnu = statut_http, inconnu
 
     def existe(self, sku):
-        return sku in self.existants
+        return None if self.inconnu else sku in self.existants
 
     def envoyer(self, sku, fiche, apercu=True):
         self.envois.append((sku, apercu))
+        if self.statut_http != 200:
+            return self.statut_http, {"errors": [{"code": "QuotaExceeded"}]}
         return 200, {"status": "ACCEPTED", "issues": self.issues}
 
 
@@ -118,3 +121,15 @@ def test_classer_conflit_catalogue():
     st, d = lg.classer([{"code": "8541", "severity": "ERROR",
                          "message": "La valeur de item_id fournie correspond à l'ASIN B0HN1GHN7D, mais..."}])
     assert st == "CONFLIT_CATALOGUE" and "B0HN1GHN7D" in d
+
+
+def test_http_non_200_jamais_pret_ni_cree():
+    api = FausseApi(statut_http=429)
+    l = lg.passage([dict(_livre(), prix_odoo=20)], api, 20.0, appliquer=True)
+    assert l[0]["statut"] == "ERREUR" and api.envois == [("LFI-COL36-FR-PB", True)]
+
+
+def test_existence_inconnue_rien_envoye():
+    api = FausseApi(inconnu=True)
+    l = lg.passage([dict(_livre(), prix_odoo=20)], api, 20.0, appliquer=True)
+    assert l[0]["statut"] == "ERREUR" and api.envois == []

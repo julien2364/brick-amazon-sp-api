@@ -252,8 +252,13 @@ class SpApi:
         return f"/listings/2021-08-01/items/{self.vendeur}/{urllib.parse.quote(sku, safe='')}"
 
     def existe(self, sku):
+        """True/False ; None si Amazon ne répond pas clairement (429, 401, 5xx...)."""
         st, j = self.appel("GET", self.chemin(sku) + f"?marketplaceIds={MP_FR}&includedData=summaries")
-        return st == 200 and bool(j.get("summaries"))
+        if st == 200:
+            return bool(j.get("summaries"))
+        if st == 404:
+            return False
+        return None
 
     def envoyer(self, sku, fiche, apercu=True):
         q = f"?marketplaceIds={MP_FR}&includedData=issues"
@@ -263,12 +268,23 @@ class SpApi:
 
 
 # ---------------------------------------------------------------- passage
+def apercu(api, sku, fiche):
+    """Statut de l'aperçu ; toute réponse HTTP autre que 200 est une ERREUR, jamais PRET."""
+    st, j = api.envoyer(sku, fiche, apercu=True)
+    if st != 200 or not isinstance(j, dict) or "issues" not in j:
+        return "ERREUR", f"aperçu HTTP {st}"
+    return classer(j.get("issues"))
+
+
 def passage(livres, api, prix, appliquer):
     lignes = []
     for livre in livres:
         ligne = {"sku": livre["sku"], "titre": livre["titre"],
                  "isbn": livre.get("isbn") or "", "prix": prix, "prix_odoo": livre["prix_odoo"]}
-        if api.existe(livre["sku"]):
+        present = api.existe(livre["sku"])
+        if present is None:
+            ligne.update(statut="ERREUR", detail="lecture de l'offre impossible (HTTP) : rien envoyé")
+        elif present:
             ligne.update(statut="EN_LIGNE", detail="")
         elif manquants(livre) or not livre.get("auteur") or not livre.get("langue"):
             manque = manquants(livre) + [c for c in ("auteur", "langue") if not livre.get(c)]
@@ -281,8 +297,7 @@ def passage(livres, api, prix, appliquer):
                          date_publication=livre.get("date_publication") or "2026-01-01",
                          auteur=livre.get("auteur") or EDITEUR,
                          langue=livre.get("langue") or "french")
-            _, j = api.envoyer(livre["sku"], construire_fiche(essai, prix), apercu=True)
-            statut, detail = classer(j.get("issues"))
+            statut, detail = apercu(api, livre["sku"], construire_fiche(essai, prix))
             if statut in ("EXEMPTION_GTIN", "CONFLIT_CATALOGUE"):
                 ligne.update(statut=statut, detail=detail + " ; à compléter : " + ",".join(manque))
             else:
@@ -290,11 +305,11 @@ def passage(livres, api, prix, appliquer):
                 ligne.update(statut="A_COMPLETER", detail=",".join(manque) + extra)
         else:
             fiche = construire_fiche(livre, prix)
-            _, j = api.envoyer(livre["sku"], fiche, apercu=True)
-            statut, detail = classer(j.get("issues"))
+            statut, detail = apercu(api, livre["sku"], fiche)
             if statut == "PRET" and appliquer:
                 st, j = api.envoyer(livre["sku"], fiche, apercu=False)
-                statut, detail = ("CREE", j.get("status", "")) if st == 200 else ("ERREUR", str(j)[:200])
+                ok = st == 200 and isinstance(j, dict) and j.get("status") == "ACCEPTED"
+                statut, detail = ("CREE", j.get("submissionId", "")) if ok else ("ERREUR", f"HTTP {st} {str(j)[:200]}")
             ligne.update(statut=statut, detail=detail)
         if abs(float(livre["prix_odoo"] or 0) - prix) > 0.05 * prix:
             ligne["detail"] = (ligne["detail"] + " ; prix Odoo différent (loi Lang : prix unique)").strip(" ;")
