@@ -47,7 +47,9 @@ MP_FR = "A13V1IB3VIYZZH"
 SPAPI = "https://sellingpartnerapi-eu.amazon.com"
 LWA = "https://api.amazon.com/auth/o2/token"
 EDITEUR = "Le Fil Indépendant"
-PRIX_DEFAUT = 35.99  # décision Julien du 19/12/2026 : prix unique TTC (loi Lang), tous canaux
+PRIX_DEFAUT = 25.99  # décision Julien du 20/12/2026 : prix unique TTC (loi Lang), tous canaux
+PRIX_AIPM_DEFAUT = 39.99  # même décision : les 3 livres AIPM (SKU LFI-AIPM-*)
+PREFIXE_AIPM = "LFI-AIPM-"
 CODE_SANS_EXEMPTION = "8560"
 CODE_CONFLIT = "8541"
 
@@ -276,9 +278,15 @@ def apercu(api, sku, fiche):
     return classer(j.get("issues"))
 
 
-def passage(livres, api, prix, appliquer):
+def prix_du_livre(sku, prix, prix_aipm=None):
+    """Prix unique TTC du titre : celui des AIPM pour LFI-AIPM-*, sinon le prix commun."""
+    return prix_aipm if prix_aipm is not None and sku.startswith(PREFIXE_AIPM) else prix
+
+
+def passage(livres, api, prix_commun, appliquer, prix_aipm=None):
     lignes = []
     for livre in livres:
+        prix = prix_du_livre(livre["sku"], prix_commun, prix_aipm)
         ligne = {"sku": livre["sku"], "titre": livre["titre"],
                  "isbn": livre.get("isbn") or "", "prix": prix, "prix_odoo": livre["prix_odoo"]}
         present = api.existe(livre["sku"])
@@ -339,13 +347,17 @@ def main(argv=None):
     p.add_argument("--alerte", help="fichier d'alerte écrit s'il reste des livres bloqués")
     p.add_argument("--prix", type=float, default=None,
                    help=f"prix TTC ; sinon variable LIVRES_PRIX des fichiers --env, sinon {PRIX_DEFAUT}")
+    p.add_argument("--prix-aipm", type=float, default=None,
+                   help=f"prix TTC des SKU {PREFIXE_AIPM}* ; sinon LIVRES_PRIX_AIPM, sinon {PRIX_AIPM_DEFAUT}")
     p.add_argument("--appliquer", action="store_true", help="crée les fiches prêtes (sinon aperçu)")
     a = p.parse_args(argv)
     charger_env(a.env)
     if a.prix is None:
         a.prix = float(os.environ.get("LIVRES_PRIX") or PRIX_DEFAUT)
+    if a.prix_aipm is None:
+        a.prix_aipm = float(os.environ.get("LIVRES_PRIX_AIPM") or PRIX_AIPM_DEFAUT)
     livres = appliquer_complements(livres_odoo(), a.complements)
-    lignes = passage(livres, SpApi(), a.prix, a.appliquer)
+    lignes = passage(livres, SpApi(), a.prix, a.appliquer, prix_aipm=a.prix_aipm)
     bloques = ecrire_rapport(lignes, a.rapport, a.alerte)
     compte = {}
     for l in lignes:

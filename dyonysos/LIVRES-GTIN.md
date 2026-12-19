@@ -7,7 +7,7 @@ Passage scripté, sans dépendance hors bibliothèque standard Python.
    hors produits dérivés et hors éditions marquées « Non disponible à la commande ».
 2. Saute les SKU déjà présents sur Amazon.fr (Listings Items API) : aucun doublon.
 3. Construit la fiche `ABIS_BOOK` (textes en français, éditeur « Le Fil Indépendant », expédié par
-   le vendeur, délai 10 jours, prix unique 35,99 € TTC par défaut, ou `LIVRES_PRIX` d'un fichier `--env`, ou `--prix`) et la fait valider en `VALIDATION_PREVIEW`.
+   le vendeur, délai 10 jours, prix unique 25,99 € TTC par défaut, 39,99 € TTC pour les SKU `LFI-AIPM-*` ; ou `LIVRES_PRIX` / `LIVRES_PRIX_AIPM` d'un fichier `--env`, ou `--prix` / `--prix-aipm`) et la fait valider en `VALIDATION_PREVIEW`.
 4. Classe chaque livre : `EN_LIGNE`, `PRET`, `CREE`, `EXEMPTION_GTIN`, `CONFLIT_CATALOGUE`,
    `A_COMPLETER`, `ERREUR`. Rapport TSV ; fichier d'alerte s'il reste des livres bloqués (code 2).
 5. Avec `--appliquer` seulement, envoie les fiches `PRET`.
@@ -21,8 +21,8 @@ Passage scripté, sans dépendance hors bibliothèque standard Python.
   (TSV : `sku pages longueur_cm largeur_cm epaisseur_cm date_publication sujet code_thema`).
 - `CONFLIT_CATALOGUE` : Amazon rapproche le titre d'un ASIN existant (autre édition) ; le script
   ne s'y rattache jamais.
-- Prix : prix unique du livre neuf (loi Lang), fixé par Julien le 19/12/2026 à 35,99 € TTC sur
-  tous les canaux ; Odoo est aligné, le rapport garde la colonne `prix_odoo` sans alerte d'écart.
+- Prix : prix unique du livre neuf (loi Lang), fixé par Julien le 20/12/2026 à 25,99 € TTC sur
+  tous les canaux, sauf les 3 livres AIPM à 39,99 € TTC (remplace les 35,99 € du 19/12) ; Odoo est aligné, le rapport garde la colonne `prix_odoo` sans alerte d'écart.
 
 ## Lancement
 ```
@@ -50,3 +50,16 @@ python3 dyonysos/isbn_afnil.py --prefixe 979-10-XXXXX --debut 0 --titres titres.
   exemption GTIN.
 
 Tests : `python3 -m pytest tests/test_isbn_afnil.py`.
+
+## Couvertures : nom d'auteur (`dyonysos/couverture_auteur.py`)
+
+Décision de Julien du 19/12/2026 : l'auteur imprimé de tous les livres est le nom de plume
+« Raul Jensen ». Le gabarit d'origine des couvertures n'étant pas versionné, ce script ne repeint
+que la zone du nom sur l'image Odoo (`image_1920`) : effacement par interpolation avec le fond,
+puis nouveau nom à la même ligne de base, au même corps et dans la même couleur.
+
+    python3 dyonysos/couverture_auteur.py ancienne.jpg neuve.jpg X0 Y0 X1 Y1 --nom "Raul Jensen"
+
+Appliqué le 20/12/2026 à 7 titres (14 fiches Odoo, sites 6 et 106) : ACTIFSIA, AIPM-EXAM,
+AIPM-PRAT, AIPM-REF, ELAN, ENTSOLO, GUIDEIA. Anciennes images gardées hors dépôt
+(`livres-gtin/couvertures/anciennes/`). Test : `tests/test_couverture_auteur.py`.

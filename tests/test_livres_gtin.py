@@ -137,12 +137,28 @@ def test_existence_inconnue_rien_envoye():
 
 def test_prix_lu_dans_env(monkeypatch, tmp_path):
     env = tmp_path / "livres.env"
-    env.write_text("LIVRES_PRIX=35.99\n", encoding="utf-8")
+    env.write_text("LIVRES_PRIX=25.99\nLIVRES_PRIX_AIPM=39.99\n", encoding="utf-8")
     vus = {}
     monkeypatch.delenv("LIVRES_PRIX", raising=False)
+    monkeypatch.delenv("LIVRES_PRIX_AIPM", raising=False)
     monkeypatch.setattr(lg, "livres_odoo", lambda: [])
     monkeypatch.setattr(lg, "SpApi", lambda: None)
-    monkeypatch.setattr(lg, "passage", lambda livres, api, prix, appliquer: vus.setdefault("prix", prix) and [])
+    monkeypatch.setattr(lg, "passage", lambda livres, api, prix, appliquer, prix_aipm=None: vus.update(prix=prix, aipm=prix_aipm) or [])
     assert lg.main(["--env", str(env), "--rapport", str(tmp_path / "r.tsv")]) == 0
-    assert vus["prix"] == 35.99
-    assert lg.PRIX_DEFAUT == 35.99
+    assert vus["prix"] == 25.99 and vus["aipm"] == 39.99
+    assert lg.PRIX_DEFAUT == 25.99 and lg.PRIX_AIPM_DEFAUT == 39.99
+
+
+def test_prix_aipm_par_sku():
+    assert lg.prix_du_livre("LFI-AIPM-REF-FR-PB", 25.99, 39.99) == 39.99
+    assert lg.prix_du_livre("LFI-ELAN-FR-PB", 25.99, 39.99) == 25.99
+    assert lg.prix_du_livre("LFI-AIPM-REF-FR-PB", 25.99) == 25.99
+
+
+def test_passage_applique_le_prix_aipm():
+    class Api:
+        def existe(self, sku):
+            return True
+    l = lg.passage([dict(_livre(sku="LFI-AIPM-EXAM-FR-PB"), prix_odoo=39.99), dict(_livre(sku="LFI-ELAN-FR-PB"), prix_odoo=25.99)],
+                   Api(), 25.99, appliquer=False, prix_aipm=39.99)
+    assert [x["prix"] for x in l] == [39.99, 25.99]
