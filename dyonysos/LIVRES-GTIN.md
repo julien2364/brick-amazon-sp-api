@@ -7,7 +7,7 @@ Passage scripté, sans dépendance hors bibliothèque standard Python.
    hors produits dérivés et hors éditions marquées « Non disponible à la commande ».
 2. Saute les SKU déjà présents sur Amazon.fr (Listings Items API) : aucun doublon.
 3. Construit la fiche `ABIS_BOOK` (textes en français, éditeur « Le Fil Indépendant », expédié par
-   le vendeur, délai 10 jours, prix unique 35,99 € TTC par défaut, ou `LIVRES_PRIX` d'un fichier `--env`, ou `--prix`) et la fait valider en `VALIDATION_PREVIEW`.
+   le vendeur, délai 10 jours, prix unique 25,99 € TTC par défaut, 39,99 € TTC pour les SKU `LFI-AIPM-*` ; ou `LIVRES_PRIX` / `LIVRES_PRIX_AIPM` d'un fichier `--env`, ou `--prix` / `--prix-aipm`) et la fait valider en `VALIDATION_PREVIEW`.
 4. Classe chaque livre : `EN_LIGNE`, `PRET`, `CREE`, `EXEMPTION_GTIN`, `CONFLIT_CATALOGUE`,
    `A_COMPLETER`, `ERREUR`. Rapport TSV ; fichier d'alerte s'il reste des livres bloqués (code 2).
 5. Avec `--appliquer` seulement, envoie les fiches `PRET`.
@@ -21,8 +21,8 @@ Passage scripté, sans dépendance hors bibliothèque standard Python.
   (TSV : `sku pages longueur_cm largeur_cm epaisseur_cm date_publication sujet code_thema`).
 - `CONFLIT_CATALOGUE` : Amazon rapproche le titre d'un ASIN existant (autre édition) ; le script
   ne s'y rattache jamais.
-- Prix : prix unique du livre neuf (loi Lang), fixé par Julien le 19/12/2026 à 35,99 € TTC sur
-  tous les canaux ; Odoo est aligné, le rapport garde la colonne `prix_odoo` sans alerte d'écart.
+- Prix : prix unique du livre neuf (loi Lang), fixé par Julien le 20/12/2026 à 25,99 € TTC sur
+  tous les canaux, sauf les 3 livres AIPM à 39,99 € TTC (remplace les 35,99 € du 19/12) ; Odoo est aligné, le rapport garde la colonne `prix_odoo` sans alerte d'écart.
 
 ## Lancement
 ```
