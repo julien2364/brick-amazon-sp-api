@@ -102,7 +102,7 @@ def test_passage_appliquer_et_exemption():
     api = FausseApi(issues=[{"code": "8560", "severity": "ERROR"}])
     l = lg.passage([dict(_livre(pages=None), prix_odoo=40)], api, 20.0, appliquer=True)
     assert l[0]["statut"] == "EXEMPTION_GTIN"
-    assert "pages" in l[0]["detail"] and "loi Lang" in l[0]["detail"]
+    assert "pages" in l[0]["detail"] and "loi Lang" not in l[0]["detail"]
     assert all(apercu for _, apercu in api.envois)
 
 
@@ -133,3 +133,16 @@ def test_existence_inconnue_rien_envoye():
     api = FausseApi(inconnu=True)
     l = lg.passage([dict(_livre(), prix_odoo=20)], api, 20.0, appliquer=True)
     assert l[0]["statut"] == "ERREUR" and api.envois == []
+
+
+def test_prix_lu_dans_env(monkeypatch, tmp_path):
+    env = tmp_path / "livres.env"
+    env.write_text("LIVRES_PRIX=35.99\n", encoding="utf-8")
+    vus = {}
+    monkeypatch.delenv("LIVRES_PRIX", raising=False)
+    monkeypatch.setattr(lg, "livres_odoo", lambda: [])
+    monkeypatch.setattr(lg, "SpApi", lambda: None)
+    monkeypatch.setattr(lg, "passage", lambda livres, api, prix, appliquer: vus.setdefault("prix", prix) and [])
+    assert lg.main(["--env", str(env), "--rapport", str(tmp_path / "r.tsv")]) == 0
+    assert vus["prix"] == 35.99
+    assert lg.PRIX_DEFAUT == 35.99
