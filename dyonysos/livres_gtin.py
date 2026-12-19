@@ -47,7 +47,7 @@ MP_FR = "A13V1IB3VIYZZH"
 SPAPI = "https://sellingpartnerapi-eu.amazon.com"
 LWA = "https://api.amazon.com/auth/o2/token"
 EDITEUR = "Le Fil Indépendant"
-PRIX_DEFAUT = 20.0  # règle Julien : livres vers 20 €
+PRIX_DEFAUT = 35.99  # décision Julien du 19/12/2026 : prix unique TTC (loi Lang), tous canaux
 CODE_SANS_EXEMPTION = "8560"
 CODE_CONFLIT = "8541"
 
@@ -311,8 +311,6 @@ def passage(livres, api, prix, appliquer):
                 ok = st == 200 and isinstance(j, dict) and j.get("status") == "ACCEPTED"
                 statut, detail = ("CREE", j.get("submissionId", "")) if ok else ("ERREUR", f"HTTP {st} {str(j)[:200]}")
             ligne.update(statut=statut, detail=detail)
-        if abs(float(livre["prix_odoo"] or 0) - prix) > 0.05 * prix:
-            ligne["detail"] = (ligne["detail"] + " ; prix Odoo différent (loi Lang : prix unique)").strip(" ;")
         lignes.append(ligne)
     return lignes
 
@@ -339,10 +337,13 @@ def main(argv=None):
     p.add_argument("--complements", help="TSV sku/pages/longueur_cm/largeur_cm/epaisseur_cm/date_publication/sujet/code_thema")
     p.add_argument("--rapport", required=True)
     p.add_argument("--alerte", help="fichier d'alerte écrit s'il reste des livres bloqués")
-    p.add_argument("--prix", type=float, default=PRIX_DEFAUT)
+    p.add_argument("--prix", type=float, default=None,
+                   help=f"prix TTC ; sinon variable LIVRES_PRIX des fichiers --env, sinon {PRIX_DEFAUT}")
     p.add_argument("--appliquer", action="store_true", help="crée les fiches prêtes (sinon aperçu)")
     a = p.parse_args(argv)
     charger_env(a.env)
+    if a.prix is None:
+        a.prix = float(os.environ.get("LIVRES_PRIX") or PRIX_DEFAUT)
     livres = appliquer_complements(livres_odoo(), a.complements)
     lignes = passage(livres, SpApi(), a.prix, a.appliquer)
     bloques = ecrire_rapport(lignes, a.rapport, a.alerte)
