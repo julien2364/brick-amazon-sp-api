@@ -1,0 +1,35 @@
+# Livres Odoo -> fiches Amazon.fr (`dyonysos/livres_gtin.py`)
+
+Passage scripté, sans dépendance hors bibliothèque standard Python.
+
+## Ce que fait un passage
+1. Lit dans Odoo (API JSON-2, jeton porteur) les livres `LFI-*-PB` publiés, hors variantes `-D2`,
+   hors produits dérivés et hors éditions marquées « Non disponible à la commande ».
+2. Saute les SKU déjà présents sur Amazon.fr (Listings Items API) : aucun doublon.
+3. Construit la fiche `ABIS_BOOK` (textes en français, éditeur « Le Fil Indépendant », expédié par
+   le vendeur, délai 10 jours, prix 20 € par défaut) et la fait valider en `VALIDATION_PREVIEW`.
+4. Classe chaque livre : `EN_LIGNE`, `PRET`, `CREE`, `EXEMPTION_GTIN`, `CONFLIT_CATALOGUE`,
+   `A_COMPLETER`, `ERREUR`. Rapport TSV ; fichier d'alerte s'il reste des livres bloqués (code 2).
+5. Avec `--appliquer` seulement, envoie les fiches `PRET`.
+
+## Limites connues
+- L'exemption GTIN ne se demande pas par API : formulaire Seller Central (Ajouter un produit >
+  Livre imprimé > marque > « pas d'identifiant »), avec de **vraies photos** d'un exemplaire imprimé
+  (toutes les faces, nom de l'éditeur lisible). Les rendus numériques sont refusés.
+  Une exemption accordée vaut pour toute la marque dans la catégorie.
+- Pages, dimensions et date de publication ne sont pas dans Odoo : fichier `--complements`
+  (TSV : `sku pages longueur_cm largeur_cm epaisseur_cm date_publication sujet code_thema`).
+- `CONFLIT_CATALOGUE` : Amazon rapproche le titre d'un ASIN existant (autre édition) ; le script
+  ne s'y rattache jamais.
+- Prix : le rapport signale l'écart avec le prix Odoo (loi Lang : prix unique du livre neuf
+  fixé par l'éditeur, remise de 5 % au plus).
+
+## Lancement
+```
+python3 dyonysos/livres_gtin.py --env <spapi.env> --env <odoo.env> --env <livres.env> \
+  --complements livres-complements.tsv --rapport rapport.tsv --alerte alerte.md [--appliquer]
+```
+Variables (noms seulement) : `SPAPI_LWA_CLIENT_ID`, `SPAPI_LWA_CLIENT_SECRET`,
+`SPAPI_REFRESH_TOKEN`, `SPAPI_SELLER_ID`, `ODOO_URL`, `ODOO_DB`, `ODOO_API_KEY`.
+
+Tests : `python3 -m pytest tests/test_livres_gtin.py`.
