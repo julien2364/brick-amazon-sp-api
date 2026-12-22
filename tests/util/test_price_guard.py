@@ -89,7 +89,7 @@ def test_groupe_b_150_zl_detecte_par_classement():
 
 def test_groupe_b_150_zl_passe_le_garde_fou_limite_connue():
     # 150 zł reste entre 66,06 zł et 3 × la référence : le garde-fou seul ne le bloque pas ;
-    # c'est le recalcul par prix_pl() qui supprime le prix fixe (cf. HANDOFF, LIMITES).
+    # c'est le recalcul par prix_pl() qui supprime le prix fixe (limite connue).
     assert verifier_prix_pl(150, "12.00", TAUX_PLN) == Decimal("150.00")
     assert prix_pl("12.00", TAUX_PLN) == Decimal("66.06")
 
