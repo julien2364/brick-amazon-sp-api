@@ -13,11 +13,11 @@ from sp_api.util.price_guard import (
     verifier_prix_pl,
 )
 
-TAUX_PLN = Decimal("4.404")  # taux BCE EUR/PLN retenu par la règle (15 € × 4,404 = 66,06 zł)
-RATE_PLN_0411 = 4.3990  # BCE, 04/11/2026 (tests de la PR #1)
+TAUX_PLN = Decimal("4.404")  # taux EUR/PLN d'exemple (15 € × 4,404 = 66,06 zł)
+RATE_PLN_0411 = 4.3990  # taux des tests de la PR #1
 
 
-# --- Règle : max(prix FR ; 15 €) × taux BCE, en zł, au centime -----------------
+# --- Règle : max(prix FR ; 15 €) × taux, en zł, au centime -----------------
 
 def test_regle_prix_pl_en_zl_pas_en_grosz():
     assert prix_pl("28.65", TAUX_PLN) == Decimal("126.17")
